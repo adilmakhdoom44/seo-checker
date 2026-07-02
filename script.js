@@ -539,22 +539,22 @@ function calcScore(checks) {
 /*  Rendering                                                           */
 /* ------------------------------------------------------------------ */
 
-function iconHtml(status) {
+function statusHtml(status) {
   const map = {
-    pass: { cls: "icon-pass", text: "&#10003;" },
-    fail: { cls: "icon-fail", text: "&#10007;" },
-    warn: { cls: "icon-warn", text: "&#9888;" },
-    info: { cls: "icon-info", text: "&#8505;" },
+    pass: { cls: "st-pass", text: "&#10003;" },
+    fail: { cls: "st-fail", text: "&#10007;" },
+    warn: { cls: "st-warn", text: "!" },
+    info: { cls: "st-info", text: "i" },
   };
   const { cls, text } = map[status] || map.info;
-  return '<div class="check-icon ' + cls + '">' + text + "</div>";
+  return '<div class="check-status ' + cls + '">' + text + "</div>";
 }
 
 function checkRowHtml(check) {
   const tipClass = check.status === "fail" ? "tip-red" : "";
   return (
     '<div class="check-row">' +
-      iconHtml(check.status) +
+      statusHtml(check.status) +
       '<div class="check-body">' +
         '<div class="check-label">' + escHtml(check.label) + "</div>" +
         '<div class="check-value">' + escHtml(check.value || "") + "</div>" +
@@ -565,16 +565,16 @@ function checkRowHtml(check) {
 }
 
 function sectionHtml(id, title, icon, checks) {
-  const pass = checks.filter(c => c.status === "pass" || c.status === "info").length;
+  const pass  = checks.filter(c => c.status === "pass" || c.status === "info").length;
   const total = checks.length;
-  const allPass = pass === total;
-  const badgeClass = allPass ? "chip-pass" : pass / total >= 0.6 ? "chip-warn" : "chip-fail";
+  const ratio = pass / total;
+  const tallyClass = ratio === 1 ? "tally-good" : ratio >= 0.6 ? "tally-mid" : "tally-bad";
   return (
-    '<div class="section-card" id="section-' + id + '">' +
-      '<div class="section-header">' +
-        '<span style="font-size:1.1rem">' + icon + "</span>" +
+    '<div class="section-card">' +
+      '<div class="section-head">' +
+        '<div class="section-icon">' + icon + "</div>" +
         "<h3>" + title + "</h3>" +
-        '<span class="section-badge ' + badgeClass + '">' + pass + "/" + total + " passed</span>" +
+        '<span class="section-tally ' + tallyClass + '">' + pass + "/" + total + " passed</span>" +
       "</div>" +
       checks.map(checkRowHtml).join("") +
     "</div>"
@@ -591,14 +591,19 @@ function escHtml(str) {
 
 function renderResults(url, checks) {
   const { score, pass, warn, fail } = calcScore(checks);
-  const scoreClass = score >= 80 ? "score-green" : score >= 50 ? "score-orange" : "score-red";
 
-  document.getElementById("score-circle").className = "score-circle " + scoreClass;
-  document.getElementById("score-num").textContent   = score;
-  document.getElementById("score-url").textContent   = url;
+  // SVG ring: circumference = 2 * PI * 46 = ~289
+  const circ  = 289;
+  const offset = circ - (score / 100) * circ;
+  const ring   = document.getElementById("score-ring");
+  ring.style.strokeDashoffset = offset;
+  ring.style.stroke = score >= 80 ? "#0d9e6e" : score >= 50 ? "#c97d0a" : "#d63b3b";
 
-  const rating = score >= 80 ? "Good" : score >= 50 ? "Needs Work" : "Poor";
-  document.getElementById("score-rating").textContent = rating + " SEO Health";
+  document.getElementById("score-num").textContent = score;
+  document.getElementById("score-url").textContent = url;
+
+  const rating = score >= 80 ? "Good SEO Health" : score >= 50 ? "Needs Improvement" : "Poor SEO Health";
+  document.getElementById("score-rating").textContent = rating;
 
   document.getElementById("stat-pass").textContent = pass + " passed";
   document.getElementById("stat-warn").textContent = warn + " warnings";
@@ -723,3 +728,4 @@ document.getElementById("reset-btn").addEventListener("click", resetForm);
 document.getElementById("export-btn").addEventListener("click", () => {
   if (lastChecks && lastUrl) exportCsv(lastUrl, lastChecks);
 });
+
