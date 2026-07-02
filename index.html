@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEO Checker - Free Website SEO Audit Tool by Adil Makhdoom</title>
+  <meta name="description" content="Free open-source SEO checker. Enter any URL and get an instant audit with pass/fail results, an overall SEO score, and actionable fix tips." />
+  <meta name="author" content="Adil Makhdoom" />
+  <link rel="canonical" href="https://adilmakhdoom.github.io/seo-checker/" />
+
+  <!-- Open Graph -->
+  <meta property="og:title"       content="SEO Checker - Free Website SEO Audit Tool" />
+  <meta property="og:description" content="Enter any URL and get an instant SEO audit with pass/fail results and an overall score." />
+  <meta property="og:type"        content="website" />
+  <meta property="og:url"         content="https://adilmakhdoom.github.io/seo-checker/" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"  content="summary" />
+  <meta name="twitter:title" content="SEO Checker - Free Website SEO Audit Tool" />
+
+  <!-- Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "SEO Checker",
+    "url": "https://adilmakhdoom.github.io/seo-checker/",
+    "description": "Free open-source SEO audit tool. Instantly check any website for technical SEO, on-page factors, social tags, schema, and performance.",
+    "author": {
+      "@type": "Person",
+      "name": "Adil Makhdoom",
+      "url": "https://theadil.me"
+    },
+    "applicationCategory": "SEO Tool",
+    "operatingSystem": "All"
+  }
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+      </svg>
+    </div>
+    <div>
+      <h1>SEO Checker</h1>
+      <p>Free instant SEO audit for any website</p>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main>
+
+    <!-- Hero input -->
+    <section class="hero">
+      <h2>Audit Any Website in Seconds</h2>
+      <p>Get a complete SEO health report with a score, pass/fail checklist, and actionable fix tips.</p>
+      <div class="input-row">
+        <input
+          id="url-input"
+          type="url"
+          placeholder="https://example.com"
+          autocomplete="url"
+          spellcheck="false"
+          aria-label="Website URL to audit"
+        />
+        <button id="audit-btn" aria-label="Run SEO audit">Run Audit</button>
+      </div>
+    </section>
+
+    <!-- Error box -->
+    <div id="error-box" role="alert" aria-live="polite"></div>
+
+    <!-- Loader -->
+    <div id="loader" aria-live="polite" aria-label="Running audit">
+      <div class="spinner" aria-hidden="true"></div>
+      <div class="loader-status" id="loader-msg">Starting audit...</div>
+    </div>
+
+    <!-- Results -->
+    <div id="results" aria-live="polite">
+
+      <!-- Score summary -->
+      <div class="score-summary">
+        <div class="score-circle-wrap">
+          <div class="score-circle score-green" id="score-circle" role="img" aria-label="SEO Score">
+            <span class="score-num" id="score-num">--</span>
+            <span class="score-label">/ 100</span>
+          </div>
+        </div>
+        <div class="score-meta">
+          <h3 id="score-rating">SEO Health</h3>
+          <p id="score-url" style="font-size:0.8rem;word-break:break-all;"></p>
+          <div class="stat-row">
+            <span class="stat-chip chip-pass" id="stat-pass">-- passed</span>
+            <span class="stat-chip chip-warn" id="stat-warn">-- warnings</span>
+            <span class="stat-chip chip-fail" id="stat-fail">-- failed</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="actions-row">
+        <button class="btn-secondary" id="export-btn" aria-label="Export results as CSV">
+          <span aria-hidden="true">&#8615;</span> Export CSV
+        </button>
+        <button class="btn-secondary" id="reset-btn" aria-label="Check another site">
+          <span aria-hidden="true">&#8635;</span> Check Another Site
+        </button>
+      </div>
+
+      <!-- Check sections (filled by script.js) -->
+      <div id="section-technical"></div>
+      <div id="section-onpage"></div>
+      <div id="section-social"></div>
+      <div id="section-perf"></div>
+
+    </div><!-- /#results -->
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    Built by <a href="https://theadil.me" target="_blank" rel="noopener noreferrer">Adil Makhdoom</a> &mdash;
+    Free SEO audit tool for web designers and agencies &mdash;
+    <a href="https://github.com/adilmakhdoom/seo-checker" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
